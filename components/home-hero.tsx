@@ -1,0 +1,24 @@
+import { contactLinks } from "../content/profile";
+import { HeroMascot } from "./hero-mascot";
+
+export function HomeHero() {
+  return (
+    <section id="intro" className="home-hero portfolio-shell" tabIndex={-1} aria-labelledby="hero-title">
+      <div className="hero-mascot">
+        <HeroMascot />
+      </div>
+      <div className="hero-identity">
+        <h1 id="hero-title" className="hero-name">Hi, I’m Manoj Kumar</h1>
+        <p className="hero-introduction">
+          I build <em className="text-accent-italic">intelligent systems</em> for production with LLM engineering
+          and agentic workflows. I connect AI agents to existing tools and build the pipelines that bring in the data they need.
+        </p>
+        <p className="hero-contact">
+          <a href={contactLinks.email}>Say hi</a> or find me on{" "}
+          <a className="hero-social-link" href={contactLinks.x}>X</a> and{" "}
+          <a className="hero-social-link" href={contactLinks.github}>GitHub</a>.
+        </p>
+      </div>
+    </section>
+  );
+}

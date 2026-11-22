@@ -1,0 +1,26 @@
+export const projects = [
+  {
+    name: "GitTrek",
+    id: "gittrek",
+    summary: "Watch GitHub repos by issue label and get Discord alerts when matching issues appear.",
+    contribution: "I built the watchlist interface, APIs, database, and scheduled workers that check repositories and batch matching issues.",
+    stack: ["Next.js", "Tailwind CSS", "BullMQ", "Redis"],
+    href: "https://dodo-mu.vercel.app/",
+    image: "/projects/gittrek-live.png",
+    imageAlt: "GitTrek’s homepage introducing GitHub issue tracking and Discord alerts",
+    width: 900,
+    height: 440,
+  },
+  {
+    name: "OnParleFrench",
+    id: "onparlefrench",
+    summary: "Teachers upload French learning materials. Students subscribe to access them.",
+    contribution: "I built the teacher upload and student access flows, integrating storage, caching, payments, and email.",
+    stack: ["Next.js", "PostgreSQL", "AWS S3", "Redis"],
+    href: "https://onparlefrench.vercel.app/",
+    image: "/projects/onparlefrench-live.png",
+    imageAlt: "OnParleFrench’s homepage introducing its French lessons and workbooks",
+    width: 900,
+    height: 506,
+  },
+] as const;

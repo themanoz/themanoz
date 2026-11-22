@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import localFont from "next/font/local";
+import type { ReactNode } from "react";
+import { profile } from "../content/profile";
+import { siteDescription, siteOrigin, siteTitle } from "../content/site";
+import "./globals.css";
+
+const jakarta = localFont({
+  src: "./fonts/plus-jakarta-sans-bold.woff2",
+  variable: "--font-plus-jakarta-sans",
+  weight: "700",
+  display: "swap",
+});
+
+const interDisplay = localFont({
+  src: "./fonts/inter-display-regular.woff2",
+  variable: "--font-inter-display",
+  weight: "400",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: siteOrigin,
+  title: { default: siteTitle, template: `%s · ${profile.name}` },
+  description: siteDescription,
+  authors: [{ name: profile.name, url: siteOrigin }],
+  robots: siteOrigin ? { index: true, follow: true } : { index: false, follow: false },
+  icons: { icon: { url: "/mascots/kamran-still.png", type: "image/png" } },
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" className={`${jakarta.variable} ${interDisplay.variable}`}>
+      <body>{children}</body>
+    </html>
+  );
+}
