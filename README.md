@@ -15,4 +15,4 @@ Run `npm run build` to generate the static site in `out/`. Set `SITE_URL` to the
 
 ## Deploy
 
-Pushes to `main` trigger the connected Vercel production project. The repository pins Node.js 26 and exports the static site to `out/`.
+Pushes to `main` trigger the connected Vercel production project. The repository pins Node.js 26 and uses Vercel’s Next.js integration with the `.next/` build directory.
