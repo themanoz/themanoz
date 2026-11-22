@@ -63,7 +63,7 @@ export function PortfolioDetails() {
                 </svg>
               </span>
               <div className="education-school">
-                <h3>{index === 0 ? profile.education.school : title}</h3>
+                <h3>{index === 0 ? `${profile.education.school}, ${profile.education.location}` : title}</h3>
                 <p className="education-timeline">
                   <span className="education-period">
                     <time dateTime={startYear}>{startYear}</time>
@@ -75,7 +75,6 @@ export function PortfolioDetails() {
                 </p>
                 {index === 0 && (
                   <>
-                    <p className="education-location">{profile.education.location}</p>
                     <ul className="education-badges" role="list" aria-label="Technical skills">
                       {profile.skills.flatMap<string>(({ items }) => items).map((skill) => (
                         <li className="education-badge" key={skill}>{skill}</li>

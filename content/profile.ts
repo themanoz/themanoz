@@ -52,7 +52,7 @@ export const profile = {
     { group: "Languages", items: ["TypeScript", "JavaScript"] },
   ],
   education: {
-    school: "Rajiv Gandhi University of Knowledge Technologies",
+    school: "RGUKT",
     location: "Srikakulam, Andhra Pradesh",
     programs: [
       { title: "Bachelor’s degree", field: "Computer Science", startYear: "2019", date: "April 2023", month: "2023-04" },
