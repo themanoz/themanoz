@@ -165,11 +165,97 @@ h2 {
   container-type: size;
 }
 
-.hero-mascot > .hero-portrait {
-  /* The square sprite follows the text row height, capped by its column width. */
-  width: min(100%, 100cqh) !important;
+.hero-mascot-stage {
+  position: relative;
+  width: min(100%, 100cqh);
+  aspect-ratio: 1;
+}
+
+.hero-mascot-stage > .hero-portrait {
+  width: 100% !important;
   height: auto !important;
   aspect-ratio: 1;
+  opacity: calc(1 - max(
+    var(--mascot-work, 0),
+    var(--mascot-projects, 0),
+    var(--mascot-skills, 0),
+    var(--mascot-writing, 0)
+  ));
+}
+
+.hero-mascot-caption,
+.hero-mascot-pose { pointer-events: none; }
+
+.hero-mascot-caption {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  width: max-content;
+  color: var(--muted);
+  font: 500 0.75rem / 1.25 var(--font-body);
+  text-align: center;
+  opacity: var(--mascot-intro, 0);
+}
+
+.hero-mascot-pose {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+}
+
+.mascot-work,
+.mascot-skills,
+.mascot-writing {
+  background-image: url("/mascots/kamran-navbar-scenes.webp");
+  background-size: 200% 200%;
+}
+
+.mascot-work {
+  background-position: left bottom;
+  opacity: var(--mascot-work, 0);
+}
+
+.mascot-projects {
+  background: url("/mascots/kamran-projects.webp") center / contain no-repeat;
+  opacity: var(--mascot-projects, 0);
+}
+
+.mascot-skills {
+  background-position: left top;
+  opacity: var(--mascot-skills, 0);
+}
+
+.mascot-writing {
+  background-position: right top;
+  opacity: var(--mascot-writing, 0);
+}
+
+.portfolio-grid:has([data-mascot-reaction="intro"]:focus-visible) { --mascot-intro: 1; }
+.portfolio-grid:has([data-mascot-reaction="work"]:focus-visible) { --mascot-work: 1; }
+.portfolio-grid:has([data-mascot-reaction="projects"]:focus-visible) { --mascot-projects: 1; }
+.portfolio-grid:has([data-mascot-reaction="skills"]:focus-visible) { --mascot-skills: 1; }
+.portfolio-grid:has([data-mascot-reaction="writing"]:focus-visible) { --mascot-writing: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-grid:has([data-mascot-reaction]:hover) {
+    --mascot-intro: 0;
+    --mascot-work: 0;
+    --mascot-projects: 0;
+    --mascot-skills: 0;
+    --mascot-writing: 0;
+  }
+  .portfolio-grid:has([data-mascot-reaction="intro"]:hover) { --mascot-intro: 1; }
+  .portfolio-grid:has([data-mascot-reaction="work"]:hover) { --mascot-work: 1; }
+  .portfolio-grid:has([data-mascot-reaction="projects"]:hover) { --mascot-projects: 1; }
+  .portfolio-grid:has([data-mascot-reaction="skills"]:hover) { --mascot-skills: 1; }
+  .portfolio-grid:has([data-mascot-reaction="writing"]:hover) { --mascot-writing: 1; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portfolio-grid:not(:has(.home-header a:focus-visible)) :is(.hero-portrait, .hero-mascot-caption, .hero-mascot-pose) {
+    transition: opacity 120ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
 }
 
 .hero-name {

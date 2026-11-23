@@ -10,11 +10,11 @@ import { writing } from "../content/writing";
 export const metadata = pageMetadata({ path: "/", title: siteTitle, description: siteDescription });
 
 const homeLinks = [
-  { label: "Intro", href: "#intro" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Writing", href: writingPath(writing[0].slug) },
+  { label: "Intro", href: "#intro", reaction: "intro" },
+  { label: "Experience", href: "#experience", reaction: "work" },
+  { label: "Projects", href: "#projects", reaction: "projects" },
+  { label: "Skills", href: "#skills", reaction: "skills" },
+  { label: "Writing", href: writingPath(writing[0].slug), reaction: "writing" },
 ] as const;
 
 export default function Home() {
@@ -25,8 +25,8 @@ export default function Home() {
         <header className="portfolio-shell home-header">
           <nav aria-label="Portfolio">
             <ul role="list">
-              {homeLinks.map(({ label, href }) => (
-                <li key={href}><a href={href}>{label}</a></li>
+              {homeLinks.map(({ label, href, reaction }) => (
+                <li key={href}><a href={href} data-mascot-reaction={reaction}>{label}</a></li>
               ))}
             </ul>
           </nav>

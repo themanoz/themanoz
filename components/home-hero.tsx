@@ -5,7 +5,16 @@ export function HomeHero() {
   return (
     <section id="intro" className="home-hero portfolio-shell" tabIndex={-1} aria-labelledby="hero-title">
       <div className="hero-mascot">
-        <HeroMascot />
+        <div className="hero-mascot-stage">
+          <HeroMascot />
+          <span className="hero-mascot-caption" aria-hidden="true">
+            Hey, want to get<br />to know me?
+          </span>
+          <div className="hero-mascot-pose mascot-work" aria-hidden="true" />
+          <div className="hero-mascot-pose mascot-projects" aria-hidden="true" />
+          <div className="hero-mascot-pose mascot-skills" aria-hidden="true" />
+          <div className="hero-mascot-pose mascot-writing" aria-hidden="true" />
+        </div>
       </div>
       <div className="hero-identity">
         <h1 id="hero-title" className="hero-name">Hi, I’m Manoj Kumar</h1>
