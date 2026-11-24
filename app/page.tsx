@@ -4,6 +4,7 @@ import { PageFrame } from "../components/page-frame";
 import { PortfolioDetails } from "../components/portfolio-details";
 import { SkillsStrip } from "../components/skills-strip";
 import { StructuredData } from "../components/structured-data";
+import { ThemeToggle } from "../components/theme-toggle";
 import { pageMetadata, profileStructuredData, siteDescription, siteOrigin, siteTitle, writingPath } from "../content/site";
 import { writing } from "../content/writing";
 
@@ -23,6 +24,7 @@ export default function Home() {
       {siteOrigin && <StructuredData data={profileStructuredData(siteOrigin)} />}
       <div className="portfolio-grid">
         <header className="portfolio-shell home-header">
+          <ThemeToggle />
           <nav aria-label="Portfolio">
             <ul role="list">
               {homeLinks.map(({ label, href, reaction }) => (

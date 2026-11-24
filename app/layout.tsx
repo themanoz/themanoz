@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { loadThemePreference } from "../components/theme-preference";
 import { profile } from "../content/profile";
 import { siteDescription, siteOrigin, siteTitle } from "../content/site";
 import "./globals.css";
@@ -30,7 +31,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${interDisplay.variable}`}>
+    <html lang="en" className={`${jakarta.variable} ${interDisplay.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: loadThemePreference }} />
+      </head>
       <body>{children}</body>
     </html>
   );

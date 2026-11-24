@@ -23,7 +23,7 @@ export function HomeHero() {
           and agentic workflows. I connect AI agents to existing tools and build the pipelines that bring in the data they need.
         </p>
         <p className="hero-contact">
-          <a href={contactLinks.email}>Say hi</a> or find me on{" "}
+          <a href={contactLinks.email}>Email me</a> or find me on{" "}
           <a className="hero-social-link" href={contactLinks.x}>X</a> and{" "}
           <a className="hero-social-link" href={contactLinks.github}>GitHub</a>.
         </p>
