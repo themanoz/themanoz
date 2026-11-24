@@ -333,22 +333,15 @@ h2 {
 }
 
 .hero-contact a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-.hero-contact a:hover { color: var(--accent-hover); }
-
-.hero-contact .hero-social-link {
   color: var(--strong);
   font-weight: 600;
   text-decoration: none;
 }
 
-.hero-contact .hero-social-link:is(:hover, :focus-visible) { color: var(--accent); }
+.hero-contact .hero-contact-email { font-weight: 400; }
+.hero-contact a:is(:hover, :focus-visible) { color: var(--accent); }
 
-.text-accent-italic, .experience-meta {
+.text-accent-italic, .experience-meta, .hero-contact-email {
   font-family: Georgia, "Times New Roman", serif;
   font-style: italic;
 }

@@ -1,5 +1,7 @@
+export const contactEmail = "hi@themanoz.site";
+
 export const contactLinks = {
-  email: "mailto:manojkbonala@gmail.com",
+  email: `mailto:${contactEmail}`,
   x: "https://x.com/the_manoz",
   github: "https://github.com/themanoz",
   linkedin: "https://www.linkedin.com/in/themanoz/",
