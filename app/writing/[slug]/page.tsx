@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageFrame } from "../../../components/page-frame";
 import { StructuredData } from "../../../components/structured-data";
+import { ThemeToggle } from "../../../components/theme-toggle";
 import { profile } from "../../../content/profile";
 import { articleStructuredData, pageMetadata, siteOrigin, writingPath } from "../../../content/site";
 import { writing } from "../../../content/writing";
@@ -38,7 +39,12 @@ export async function generateMetadata({ params }: ArticleProps): Promise<Metada
 export default async function WritingEntry({ params }: ArticleProps) {
   const entry = await getEntry(params);
   return (
-    <PageFrame>
+    <PageFrame header={
+      <header className="shell writing-shell writing-header">
+        <ThemeToggle />
+        <Link className="text-link" href="/">Back to portfolio</Link>
+      </header>
+    }>
       {siteOrigin && (
         <StructuredData data={articleStructuredData(siteOrigin, {
           path: writingPath(entry.slug),
@@ -47,8 +53,7 @@ export default async function WritingEntry({ params }: ArticleProps) {
           published: entry.date,
         })} />
       )}
-      <article className="shell writing-entry">
-        <Link className="text-link" href="/">← Back to portfolio</Link>
+      <article className="shell writing-shell writing-entry writing-article">
         <header>
           <p className="writing-meta"><span>{entry.type}</span><time dateTime={entry.date}>{entry.dateLabel}</time></p>
           <h1>{entry.title}</h1>

@@ -1,42 +1,38 @@
 import { ContactFooter } from "../components/contact-footer";
 import { HomeHero } from "../components/home-hero";
+import { HomeNavigation } from "../components/home-navigation";
 import { PageFrame } from "../components/page-frame";
 import { PortfolioDetails } from "../components/portfolio-details";
 import { SkillsStrip } from "../components/skills-strip";
 import { StructuredData } from "../components/structured-data";
-import { ThemeToggle } from "../components/theme-toggle";
 import { pageMetadata, profileStructuredData, siteDescription, siteOrigin, siteTitle, writingPath } from "../content/site";
 import { writing } from "../content/writing";
 
 export const metadata = pageMetadata({ path: "/", title: siteTitle, description: siteDescription });
 
-const homeLinks = [
+const sectionLinks = [
   { label: "Intro", href: "#intro", reaction: "intro" },
   { label: "Experience", href: "#experience", reaction: "work" },
   { label: "Projects", href: "#projects", reaction: "projects" },
   { label: "Skills", href: "#skills", reaction: "skills" },
-  { label: "Writing", href: writingPath(writing[0].slug), reaction: "writing" },
 ] as const;
+
+const latestWriting = writing.at(0);
+const homeLinks = latestWriting
+  ? [...sectionLinks, { label: "Writing", href: writingPath(latestWriting.slug), reaction: "writing" }]
+  : sectionLinks;
 
 export default function Home() {
   return (
-    <PageFrame footer={<ContactFooter navigation={[...homeLinks, { label: "Education", href: "#education" }]} />}>
+    <PageFrame
+      contentClassName="portfolio-grid"
+      header={<HomeNavigation links={homeLinks} />}
+      footer={<ContactFooter navigation={[...homeLinks, { label: "Education", href: "#education" }]} />}
+    >
       {siteOrigin && <StructuredData data={profileStructuredData(siteOrigin)} />}
-      <div className="portfolio-grid">
-        <header className="portfolio-shell home-header">
-          <ThemeToggle />
-          <nav aria-label="Portfolio">
-            <ul role="list">
-              {homeLinks.map(({ label, href, reaction }) => (
-                <li key={href}><a href={href} data-mascot-reaction={reaction}>{label}</a></li>
-              ))}
-            </ul>
-          </nav>
-        </header>
-        <HomeHero />
-        <SkillsStrip />
-        <PortfolioDetails />
-      </div>
+      <HomeHero />
+      <SkillsStrip />
+      <PortfolioDetails />
     </PageFrame>
   );
 }

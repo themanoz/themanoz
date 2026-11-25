@@ -73,15 +73,6 @@ export function PortfolioDetails() {
                   {index === 0 && <span>{title}</span>}
                   {field && <span>{field}</span>}
                 </p>
-                {index === 0 && (
-                  <>
-                    <ul className="education-badges" role="list" aria-label="Technical skills">
-                      {profile.skills.flatMap<string>(({ items }) => items).map((skill) => (
-                        <li className="education-badge" key={skill}>{skill}</li>
-                      ))}
-                    </ul>
-                  </>
-                )}
               </div>
             </li>
           ))}

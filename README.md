@@ -11,7 +11,7 @@ npm ci
 npm run dev -- --port 3000
 ```
 
-Run `npm run build` to generate the static site in `out/`. Set `SITE_URL` to the verified HTTPS production origin before building for release. Builds without it use noindex metadata for preview.
+Run `npm run build` to generate the static site in `out/`. Vercel production builds default to `https://themanoz.site`. Set `SITE_URL` to override the canonical origin. Local and preview builds without `SITE_URL` use noindex metadata.
 
 ## Deploy
 

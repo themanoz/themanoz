@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { contactLinks, profile } from "./profile";
 
-const configuredUrl = process.env.SITE_URL?.trim();
+const productionOrigin = "https://themanoz.site";
+const configuredUrl = process.env.SITE_URL?.trim() ||
+  (process.env.VERCEL_ENV === "production" ? productionOrigin : undefined);
 
 export const siteOrigin = configuredUrl ? new URL(configuredUrl) : undefined;
 

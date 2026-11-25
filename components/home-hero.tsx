@@ -24,8 +24,7 @@ export function HomeHero() {
         </p>
         <p className="hero-contact">
           Say hi at <a className="hero-contact-email" href={contactLinks.email}>{contactEmail}</a> or find me on{" "}
-          <a href={contactLinks.x}>X</a> and{" "}
-          <a href={contactLinks.github}>GitHub</a>.
+          <span className="hero-contact-social"><a href={contactLinks.x}>X</a> and <a href={contactLinks.github}>GitHub</a>.</span>
         </p>
       </div>
     </section>

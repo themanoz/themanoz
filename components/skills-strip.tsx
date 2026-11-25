@@ -44,25 +44,40 @@ function SkillItem({ skill, motion }: { skill: Skill; motion?: "enter" | "exit" 
 export function SkillsStrip() {
   const reducedMotion = useSyncExternalStore(subscribeToReducedMotion, prefersReducedMotion, () => true);
   const [step, setStep] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion || paused) return;
     const timer = window.setInterval(() => setStep((currentStep) => currentStep + 1), cycleInterval);
     return () => window.clearInterval(timer);
-  }, [reducedMotion]);
+  }, [reducedMotion, paused]);
 
   const visibleStep = reducedMotion ? 0 : step;
   const current = visibleStep % skillGroups.length;
-  const previous = visibleStep === 0 ? null : skillGroups[(visibleStep - 1) % skillGroups.length];
+  const previous = visibleStep === 0 || paused ? null : skillGroups[(visibleStep - 1) % skillGroups.length];
 
   return (
-    <div className="skill-strip-grid" aria-hidden="true">
-      {skillGroups[current].map((skill, index) => (
-        <div className="skill-strip-cell" key={index}>
-          {previous && <SkillItem key={`exit-${previous[index].icon}`} skill={previous[index]} motion="exit" />}
-          <SkillItem key={skill.icon} skill={skill} motion={previous ? "enter" : undefined} />
-        </div>
-      ))}
+    <div className="skill-strip">
+      <div className="skill-strip-grid" aria-hidden="true">
+        {skillGroups[current].map((skill, index) => (
+          <div className="skill-strip-cell" key={index}>
+            {previous && <SkillItem key={`exit-${previous[index].icon}`} skill={previous[index]} motion="exit" />}
+            <SkillItem key={skill.icon} skill={skill} motion={previous ? "enter" : undefined} />
+          </div>
+        ))}
+      </div>
+      <button
+        className="skill-strip-toggle"
+        type="button"
+        aria-label="Pause skills animation"
+        aria-pressed={paused}
+        title={paused ? "Resume skills animation" : "Pause skills animation"}
+        onClick={() => setPaused((previous) => !previous)}
+      >
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5">
+          <path d={paused ? "M6 4.5v7l5.5-3.5L6 4.5Z" : "M6 4.5v7m4-7v7"} />
+        </svg>
+      </button>
     </div>
   );
 }

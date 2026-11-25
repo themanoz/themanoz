@@ -14,7 +14,7 @@ const jakarta = localFont({
 });
 
 const interDisplay = localFont({
-  src: "./fonts/inter-display-regular.woff2",
+  src: "./fonts/inter-display-latin.woff2",
   variable: "--font-inter-display",
   weight: "400",
   display: "swap",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   description: siteDescription,
   authors: [{ name: profile.name, url: siteOrigin }],
   robots: siteOrigin ? { index: true, follow: true } : { index: false, follow: false },
-  icons: { icon: { url: "/mascots/kamran-still.png", type: "image/png" } },
+  icons: { icon: { url: "/mascots/kamran-favicon.png", type: "image/png", sizes: "64x64" } },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

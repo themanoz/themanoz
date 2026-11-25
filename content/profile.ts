@@ -39,7 +39,7 @@ export const profile = {
         start: { month: "2026-01", label: "Jan 2026" },
         end: { month: "2026-06", label: "Jun 2026" },
         highlights: [
-          "Refined an existing MCP backend for production. It gives other platform services a central place to find available MCP servers.",
+          "Prepared the existing MCP backend for production so other services could find available servers.",
           "Validated the backend across a range of MCP servers and tested connector and agent workflows end to end.",
           "Moved connector checks into background jobs and improved tracing and retries so failed runs were easier to diagnose and recover from.",
         ],
