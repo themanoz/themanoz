@@ -1,24 +1,42 @@
-export const writing = [
-  {
-    slug: "how-gittrek-checks-watchlists",
-    title: "How GitTrek checks watched repositories",
-    type: "Build log",
-    date: "2026-11-20",
-    dateLabel: "20 Nov 2026",
-    summary: "How one scheduled repository check can serve several watchlists and keep Discord notifications grouped.",
-    sections: [
-      {
-        heading: "Schedule by repository",
-        body: "A GitTrek watchlist pairs a repository with the issue labels a user wants to follow. On each scheduled pass, the scheduler groups active watches by repository and queues one BullMQ check per repository. Several watches can therefore share a single check.",
-      },
-      {
-        heading: "Match each watchlist",
-        body: "The worker fetches issues for the repository and normalizes their labels to lowercase. It compares those labels with each user’s watchlist, so people can follow different categories on the same repository.",
-      },
-      {
-        heading: "Deliver matches in batches",
-        body: "The worker groups the matching issues by user before queueing notifications. The notification service then groups issues by repository in the Discord message. This separates the repository check from delivery and keeps related matches together.",
-      },
-    ],
-  },
-] as const;
+import { readdirSync, readFileSync, type Dirent } from "node:fs";
+import { join } from "node:path";
+import { parse, stringify } from "yaml";
+import { isWritingEntry, type WritingEntry } from "./writing-entry";
+
+export const articlesDirectory = join(process.cwd(), "content", "articles");
+
+function articleFiles(): Dirent[] {
+  try {
+    return readdirSync(articlesDirectory, { withFileTypes: true });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+}
+
+export function normalizeArticleMarkdown(markdown: string) {
+  return markdown.replace(/^(?:\r?\n)+|(?:\r?\n)+$/g, "");
+}
+
+export function getWriting(): WritingEntry[] {
+  return articleFiles()
+    .filter((file) => file.isFile() && file.name.endsWith(".md"))
+    .map(({ name }) => {
+      const file = readFileSync(join(articlesDirectory, name), "utf8");
+      const [, frontmatter, markdown] = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(file) ?? [];
+      const entry = {
+        ...(frontmatter && parse(frontmatter, { maxAliasCount: 0 })),
+        slug: name.slice(0, -3),
+        markdown: markdown === undefined ? undefined : normalizeArticleMarkdown(markdown),
+      };
+
+      if (!isWritingEntry(entry)) throw new Error(`Invalid writing entry in ${name}.`);
+      return entry;
+    })
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+}
+
+export function serializeWritingEntry({ title, summary, type, date, markdown }: WritingEntry) {
+  const frontmatter = stringify({ title: title.trim(), summary: summary.trim(), type, date });
+  return `---\n${frontmatter}---\n\n${normalizeArticleMarkdown(markdown)}\n`;
+}

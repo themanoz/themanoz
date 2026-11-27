@@ -4,7 +4,6 @@ export const projects = [
     id: "gittrek",
     summary: "Watch GitHub repositories by label and get Discord alerts for matching issues.",
     contribution: "I built the watchlist, API, and scheduled workers.",
-    writingSlug: "how-gittrek-checks-watchlists",
     stack: ["Next.js", "Tailwind CSS", "BullMQ", "Redis"],
     href: "https://dodo-mu.vercel.app/",
     preview: {

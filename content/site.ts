@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { contactLinks, profile } from "./profile";
+export { writingPath } from "./writing-entry";
 
-const productionOrigin = "https://themanoz.site";
+export const productionOrigin = "https://themanoz.site";
 const configuredUrl = process.env.SITE_URL?.trim() ||
   (process.env.VERCEL_ENV === "production" ? productionOrigin : undefined);
 
@@ -23,10 +24,6 @@ const previewImage = {
   height: 630,
   alt: `${profile.name}, ${profile.currentRole.title}`,
 };
-
-export function writingPath(slug: string) {
-  return `/writing/${slug}/`;
-}
 
 type PageDetails = {
   path: string;
@@ -50,7 +47,7 @@ export function pageMetadata({ path, title, description, published }: PageDetail
       images: [previewImage],
       ...(published
         ? { type: "article", publishedTime: published, authors: [siteOrigin.href] }
-        : { type: "profile", username: "themanoz" }),
+        : path === "/" ? { type: "profile", username: "themanoz" } : { type: "website" }),
     },
     twitter: {
       card: "summary_large_image",

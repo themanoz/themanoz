@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteOrigin, writingPath } from "../content/site";
-import { writing } from "../content/writing";
+import { getWriting } from "../content/writing";
 
 export const dynamic = "force-static";
 
@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: siteOrigin.href },
-    ...writing.map(({ slug }) => ({ url: new URL(writingPath(slug), siteOrigin).href })),
+    { url: new URL("/writing/", siteOrigin).href },
+    ...getWriting().map(({ slug }) => ({ url: new URL(writingPath(slug), siteOrigin).href })),
   ];
 }
